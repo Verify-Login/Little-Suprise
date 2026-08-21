@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Her ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #090014;
+    color: white;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, #ff3d9a33, transparent 30%),
+        radial-gradient(circle at 80% 80%, #8b5cf633, transparent 30%),
+        #090014;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: float 8s infinite ease-in-out;
+}
+
+.orb1 {
+    width: 300px;
+    height: 300px;
+    background: #ff2f92;
+    left: -100px;
+    top: -100px;
+}
+
+.orb2 {
+    width: 350px;
+    height: 350px;
+    background: #7c3aed;
+    right: -150px;
+    bottom: -150px;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translate(0,0);
+    }
+    50% {
+        transform: translate(40px,-30px);
+    }
+}
+
+/* MAIN CARD */
+
+.game {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    width: min(700px, 95vw);
+    min-height: 430px;
+    padding: 45px;
+    border-radius: 30px;
+    background: rgba(20, 10, 35, 0.82);
+    border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.6),
+        inset 0 0 40px rgba(255,255,255,.03);
+    text-align: center;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 20px;
+    background: linear-gradient(90deg,#ff4fa3,#ff9bd2,#b78aff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+p {
+    color: #ddd;
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    padding: 15px 28px;
+    margin: 7px;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(135deg,#ff3d98,#9d4edd);
+    box-shadow: 0 8px 25px #ff3d9833;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 35px #ff3d9866;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+/* PROGRESS */
+
+.progress-container {
+    width: 100%;
+    height: 7px;
+    background: #ffffff12;
+    border-radius: 20px;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#ff3d98,#a855f7);
+    transition: .5s;
+}
+
+/* GAME */
+
+.game-area {
+    margin: 25px auto;
+    width: 280px;
+    height: 150px;
+    border: 2px solid #ffffff18;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    background: #00000033;
+}
+
+.target {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#ff4fa3,#a855f7);
+    display: none;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff4fa3;
+}
+
+.score {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* HEARTS */
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 25px;
+    animation: heartFall linear forwards;
+    z-index: 20;
+}
+
+@keyframes heartFall {
+    0% {
+        transform: translateY(-50px) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* SMALL TEXT */
+
+.small {
+    color: #999;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.highlight {
+    color: #ff8ac4;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .card {
+        padding: 30px 20px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+</div>
+
+<div class="game">
+
+<div class="card">
+
+    <div id="content">
+
+        <h1>Hey You ❤️</h1>
+
+        <p>
+            I made something for you.
+        </p>
+
+        <p>
+            It's kinda cheesy...
+            but I don't really care.
+        </p>
+
+        <button onclick="start()">
+            Open It ❤️
+        </button>
+
+        <div class="small">
+            Made specifically for you.
+        </div>
+
+    </div>
+
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+let step = 0;
+
+const pages = [
+
+{
+    title: "So... ❤️",
+    text:
+    "I know we haven't been dating for that long, but there's already something I really like about being around you.",
+    button: "Continue"
+},
+
+{
+    title: "Your Personality",
+    text:
+    "I genuinely love your personality. You're fun to talk to, you're fun to be around, and somehow you always make things feel better.",
+    button: "Continue"
+},
+
+{
+    title: "Being Around You",
+    text:
+    "Whenever I'm near you, I just feel good. I don't even really know how to explain it. I just like being around you.",
+    button: "Continue"
+},
+
+{
+    title: "Talking To You",
+    text:
+    "I could honestly talk to you about random stuff for way longer than I probably should 😭. I just really enjoy talking to you.",
+    button: "Continue"
+},
+
+{
+    title: "GAMING 🎮",
+    text:
+    "And the fact that you like video games makes everything even better. Now I have someone I actually want to play games with.",
+    button: "Continue"
+},
+
+{
+    title: "But Here's The Biggest Thing...",
+    text:
+    "You make me feel like I don't have to be nonchalant or act like I don't care about anything.",
+    button: "Continue"
+},
+
+{
+    title: "I Can Be Weird 😭",
+    text:
+    "Around you, I actually feel like I can be myself. I can show my weird side, say stupid things, laugh at random stuff, and just be me.",
+    button: "Continue"
+}
+
+];
+
+function start() {
+    step = 0;
+    showPage();
+}
+
+function showPage() {
+
+    const page = pages[step];
+
+    document.getElementById("content").innerHTML = `
+
+        <h2>${page.title}</h2>
+
+        <p>${page.text}</p>
+
+        <button onclick="next()">
+            ${page.button}
+        </button>
+
+    `;
+
+    updateProgress();
+}
+
+function next() {
+
+    step++;
+
+    if(step < pages.length) {
+        showPage();
+    } else {
+        miniGame();
+    }
+}
+
+function updateProgress() {
+
+    const percentage =
+        (step / pages.length) * 100;
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+}
+
+/* MINI GAME */
+
+let score = 0;
+let targetClicks = 0;
+
+function miniGame() {
+
+    document.getElementById("progress").style.width = "100%";
+
+    document.getElementById("content").innerHTML = `
+
+        <h2>Okay, Gamer 🎮</h2>
+
+        <p>
+            Since you like video games...
+            here's your extremely serious challenge.
+        </p>
+
+        <p>
+            Click the pink orb <b>5 times</b>.
+        </p>
+
+        <div class="game-area" id="gameArea">
+            <div class="target"
+                 id="target"
+                 onclick="hitTarget()">
+            </div>
+        </div>
+
+        <div class="score">
+            Score: <span id="score">0</span> / 5
+        </div>
+
+    `;
+
+    spawnTarget();
+}
+
+function spawnTarget() {
+
+    const target =
+        document.getElementById("target");
+
+    const area =
+        document.getElementById("gameArea");
+
+    target.style.display = "block";
+
+    const maxX = area.clientWidth - 45;
+    const maxY = area.clientHeight - 45;
+
+    target.style.left =
+        Math.random() * maxX + "px";
+
+    target.style.top =
+        Math.random() * maxY + "px";
+}
+
+function hitTarget() {
+
+    score++;
+
+    document.getElementById("score").textContent =
+        score;
+
+    if(score >= 5) {
+
+        setTimeout(() => {
+            finalMessage();
+        }, 400);
+
+    } else {
+
+        spawnTarget();
+
+    }
+}
+
+/* FINAL */
+
+function finalMessage() {
+
+    document.getElementById("content").innerHTML = `
+
+        <h1>❤️</h1>
+
+        <h2>Okay, You Win.</h2>
+
+        <p>
+            I know we're still pretty new...
+        </p>
+
+        <p>
+            But I'm genuinely really happy
+            that you're my girlfriend.
+        </p>
+
+        <p>
+            I love your personality.
+            I love talking to you.
+            I love being around you.
+        </p>
+
+        <p>
+            And most of all,
+            I love that I can actually be
+            <span class="highlight">my weird self</span>
+            around you.
+        </p>
+
+        <p>
+            I hope we get to make a lot more
+            memories together. ❤️
+        </p>
+
+        <button onclick="celebrate()">
+            One More Thing...
+        </button>
+
+    `;
+
+}
+
+/* SECRET ENDING */
+
+function celebrate() {
+
+    document.getElementById("content").innerHTML = `
+
+        <h1>💗</h1>
+
+        <h2>Thank You.</h2>
+
+        <p>
+            Thank you for being someone
+            I can genuinely be myself around.
+        </p>
+
+        <p>
+            I'm really glad I met you.
+        </p>
+
+        <p>
+            And I'm really glad
+            you're my girlfriend. ❤️
+        </p>
+
+        <h1>❤️</h1>
+
+        <p class="small">
+            — made with way too much effort just for you
+        </p>
+
+    `;
+
+    for(let i = 0; i < 80; i++) {
+        setTimeout(createHeart, i * 40);
+    }
+}
+
+/* HEART EFFECT */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts =
+        ["❤️","💗","💖","💕","💘","💜"];
+
+    heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+</script>
+
+</body>
+</html>
